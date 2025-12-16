@@ -19,7 +19,7 @@
         }
         .hero-bg {
             /* Placeholder for a dynamic food image background */
-            background-image: url('https://placehold.co/1500x600/007bff/ffffff?text=KANTIN+UNPAM');
+            background-image: linear-gradient(rgba(0, 0, 0, 0.5), rgba(0, 0, 0, 0.5)), url('https://placehold.co/1500x600/007bff/ffffff?text=KANTIN+UNPAM');
             background-size: cover;
             background-position: center;
         }
@@ -45,6 +45,24 @@
 </head>
 <body class="scroll-smooth">
 
+    <!-- FITUR BARU: Top Bar Jam & Tanggal -->
+    <div class="bg-gray-900 text-white text-xs md:text-sm py-2 border-b border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row justify-between items-center gap-2">
+            <!-- Bagian Kiri: Tanggal -->
+            <div id="live-date" class="flex items-center text-gray-300 font-medium tracking-wide">
+                <i class="far fa-calendar-alt mr-2 text-yellow-400"></i> Memuat Tanggal...
+            </div>
+            
+            <!-- Bagian Kanan: Sapaan & Jam -->
+            <div class="flex items-center gap-4">
+                <span id="live-greeting" class="text-yellow-400 font-semibold hidden sm:inline animate-pulse">Halo!</span>
+                <div id="live-clock" class="bg-gray-800 px-3 py-1 rounded-full border border-gray-700 shadow-inner font-mono text-cyan-400 font-bold flex items-center">
+                    <i class="far fa-clock mr-2"></i> --:--:--
+                </div>
+            </div>
+        </div>
+    </div>
+
     <!-- Header & Navigasi -->
     <header class="bg-blue-600 shadow-xl sticky top-0 z-50">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-3 flex justify-between items-center">
@@ -59,12 +77,15 @@
                     <li><a href="#kontak" class="text-white hover:text-yellow-400 transition duration-300">Kontak</a></li>
                 </ul>
             </nav>
+            <!-- Mobile Menu Button (Optional, for completeness) -->
+            <button class="md:hidden text-white text-2xl" onclick="alert('Menu Mobile akan segera hadir!')">
+                <i class="fas fa-bars"></i>
+            </button>
         </div>
     </header>
 
     <!-- Bagian Utama: Beranda (Hero) -->
     <section id="beranda" class="hero-bg text-center text-white py-24 md:py-32 relative">
-        <div class="absolute inset-0 bg-black bg-opacity-50"></div>
         <div class="max-w-4xl mx-auto px-4 relative z-10">
             <h2 class="text-4xl md:text-5xl font-extrabold mb-4 animate-fadeIn">Tempat Nongkrong & Jajan Favorit Mahasiswa!</h2>
             <p class="text-xl mb-8 font-light">Beragam kuliner lezat, harga terjangkau, suasana nyaman untuk istirahat atau nugas.</p>
@@ -82,38 +103,38 @@
             <div class="flex flex-wrap justify-center gap-8">
                 
                 <!-- Card 1: Sempol Tikungan -->
-                <div class="card bg-white rounded-xl overflow-hidden shadow-lg hover:card-shadow transition duration-500 w-full sm:w-72">
-                    <img src="https://placehold.co/300x200/dc3545/ffffff?text=SEMPOL+AYAM" alt="Foto Sempol Tikungan" class="w-full h-48 object-cover">
-                    <div class="p-5 text-left">
+                <div class="card bg-white rounded-xl overflow-hidden shadow-lg hover:card-shadow transition duration-500 w-full sm:w-80 border border-gray-100">
+                    <img src="https://placehold.co/400x250/dc3545/ffffff?text=SEMPOL+AYAM" alt="Foto Sempol Tikungan" class="w-full h-48 object-cover">
+                    <div class="p-6 text-left">
                         <h4 class="text-xl font-semibold mb-2 text-red-600">Sempol Tikungan</h4>
-                        <p class="text-gray-600 text-sm">Jagonya sempol, siomay, dan es kelapa muda. Pedas, gurih, dan menyegarkan!</p>
-                        <a href="#menu" class="mt-4 inline-block bg-red-600 text-white font-medium py-2 px-4 rounded-full text-sm hover:bg-red-700 transition duration-300">
+                        <p class="text-gray-600 text-sm mb-4">Jagonya sempol, siomay, dan es kelapa muda. Pedas, gurih, dan menyegarkan!</p>
+                        <a href="#menu" class="inline-block bg-red-600 text-white font-medium py-2 px-4 rounded-full text-sm hover:bg-red-700 transition duration-300">
                             Lihat Menu <i class="fas fa-utensils ml-1"></i>
                         </a>
                     </div>
                 </div>
 
                 <!-- Card 2: Nasi Goreng SBY -->
-                <div class="card bg-white rounded-xl overflow-hidden shadow-lg hover:card-shadow transition duration-500 w-full sm:w-72">
-                    <img src="https://placehold.co/300x200/ffc107/333333?text=NASI+GORENG+MIE" alt="Foto Nasi Goreng" class="w-full h-48 object-cover">
-                    <div class="p-5 text-left">
+                <div class="card bg-white rounded-xl overflow-hidden shadow-lg hover:card-shadow transition duration-500 w-full sm:w-80 border border-gray-100">
+                    <img src="https://placehold.co/400x250/ffc107/333333?text=NASI+GORENG+MIE" alt="Foto Nasi Goreng" class="w-full h-48 object-cover">
+                    <div class="p-6 text-left">
                         <h4 class="text-xl font-semibold mb-2 text-orange-500">Nasi Goreng SBY</h4>
-                        <p class="text-gray-600 text-sm">Spesialis Nasi Goreng dan Mie Ayam dengan bumbu rahasia yang bikin nagih.</p>
-                        <a href="#" class="mt-4 inline-block bg-gray-200 text-gray-700 font-medium py-2 px-4 rounded-full text-sm hover:bg-gray-300 transition duration-300">
+                        <p class="text-gray-600 text-sm mb-4">Spesialis Nasi Goreng dan Mie Ayam dengan bumbu rahasia yang bikin nagih.</p>
+                        <button class="inline-block bg-gray-200 text-gray-700 font-medium py-2 px-4 rounded-full text-sm hover:bg-gray-300 transition duration-300">
                             Pesan Sekarang <i class="fas fa-motorcycle ml-1"></i>
-                        </a>
+                        </button>
                     </div>
                 </div>
                 
                 <!-- Card 3: Kopi Sistem -->
-                <div class="card bg-white rounded-xl overflow-hidden shadow-lg hover:card-shadow transition duration-500 w-full sm:w-72">
-                    <img src="https://placehold.co/300x200/343a40/ffffff?text=KOPI+KAMPUS" alt="Foto Kopi" class="w-full h-48 object-cover">
-                    <div class="p-5 text-left">
+                <div class="card bg-white rounded-xl overflow-hidden shadow-lg hover:card-shadow transition duration-500 w-full sm:w-80 border border-gray-100">
+                    <img src="https://placehold.co/400x250/343a40/ffffff?text=KOPI+KAMPUS" alt="Foto Kopi" class="w-full h-48 object-cover">
+                    <div class="p-6 text-left">
                         <h4 class="text-xl font-semibold mb-2 text-gray-700">Kopi Sistem</h4>
-                        <p class="text-gray-600 text-sm">Aneka kopi kekinian dan minuman non-kopi untuk menemani tugas malam Anda.</p>
-                        <a href="#" class="mt-4 inline-block bg-gray-200 text-gray-700 font-medium py-2 px-4 rounded-full text-sm hover:bg-gray-300 transition duration-300">
+                        <p class="text-gray-600 text-sm mb-4">Aneka kopi kekinian dan minuman non-kopi untuk menemani tugas malam Anda.</p>
+                        <button class="inline-block bg-gray-200 text-gray-700 font-medium py-2 px-4 rounded-full text-sm hover:bg-gray-300 transition duration-300">
                             Lihat Promo <i class="fas fa-mug-hot ml-1"></i>
-                        </a>
+                        </button>
                     </div>
                 </div>
             </div>
@@ -127,38 +148,41 @@
             <h3 class="text-3xl font-bold mb-4 text-blue-800">✨ Sorotan Pelanggan Kantin ✨</h3>
             
             <!-- Nama Pelanggan yang Diminta (Dibuat Menarik) -->
-            <p class="text-xl md:text-2xl font-extrabold mb-12 text-yellow-600 bg-yellow-100 p-2 rounded-lg inline-block shadow-lg border-b-4 border-yellow-500 transform hover:scale-105 transition duration-300">
-                ⭐ AHMAD TAHER & Faras SI Faturahman ⭐
-            </p>
+            <div class="inline-block mb-12 transform hover:scale-105 transition duration-300">
+                <p class="text-xl md:text-2xl font-extrabold text-yellow-700 bg-yellow-100 py-3 px-6 rounded-lg shadow-lg border-b-4 border-yellow-500">
+                    ⭐ AHMAD TAHER & Faras SI Faturahman ⭐
+                </p>
+            </div>
             
             <div class="max-w-3xl mx-auto bg-white rounded-xl p-8 shadow-2xl">
                 <div class="flex flex-col md:flex-row items-center md:items-start gap-6">
                     <!-- FOTO PELANGGAN -->
-                    <div class="shrink-0">
+                    <div class="shrink-0 relative">
                         <img id="pelanggan-img" 
                              src="image_15a742.jpg" 
-                             onerror="this.onerror=null; this.src='https://placehold.co/150x150/007bff/ffffff?text=Pelanggan+Pertama';" 
+                             onerror="this.onerror=null; this.src='https://placehold.co/150x150/007bff/ffffff?text=Pelanggan+Setya';" 
                              alt="Pelanggan Pertama Kantin" 
-                             class="w-36 h-36 object-cover rounded-full border-4 border-yellow-400 transition duration-500 hover:scale-105">
+                             class="w-36 h-36 object-cover rounded-full border-4 border-yellow-400 shadow-md transition duration-500 hover:rotate-3">
+                         <div class="absolute -bottom-2 -right-2 bg-yellow-400 text-blue-900 text-xs font-bold px-2 py-1 rounded-full">Top Fan</div>
                     </div>
                     <!-- Testimoni -->
-                    <div class="text-left mt-4 md:mt-0">
+                    <div class="text-left mt-4 md:mt-0 flex-1">
                         <h4 class="text-2xl font-bold text-gray-800 mb-2">Dua Pelanggan Setia Pertama</h4>
-                        <p class="text-sm text-gray-500 mb-4">Tim Favorit Sempol dan Siomay Tikungan!</p>
-                        <p class="italic text-lg text-gray-700">
+                        <p class="text-sm text-blue-500 font-semibold mb-4 uppercase tracking-wide">Tim Favorit Sempol dan Siomay Tikungan!</p>
+                        <p class="italic text-lg text-gray-600 leading-relaxed">
                             "Makanan di Kantin UNPAM selalu jadi pilihan utama saat lapar di kampus. Sempolnya nggak pernah salah, gurih dan pedasnya pas. Pelayanannya juga cepat. Wajib coba!"
                         </p>
-                        <div class="flex justify-start mt-3">
-                            <i class="fas fa-star text-yellow-500"></i>
-                            <i class="fas fa-star text-yellow-500"></i>
-                            <i class="fas fa-star text-yellow-500"></i>
-                            <i class="fas fa-star text-yellow-500"></i>
-                            <i class="fas fa-star text-yellow-500"></i>
+                        <div class="flex justify-start mt-4 gap-1">
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
+                            <i class="fas fa-star text-yellow-400"></i>
                         </div>
                     </div>
                 </div>
                 <button onclick="document.getElementById('menu').scrollIntoView({ behavior: 'smooth' });"
-                    class="mt-6 bg-blue-600 text-white font-medium py-2 px-6 rounded-lg shadow hover:bg-blue-700 transition duration-300">
+                    class="mt-8 bg-blue-600 text-white font-bold py-3 px-8 rounded-lg shadow hover:bg-blue-700 transition duration-300 w-full md:w-auto">
                     Coba Menu Favorit Mereka <i class="fas fa-arrow-right ml-2"></i>
                 </button>
             </div>
@@ -169,52 +193,55 @@
     <section id="menu" class="py-16 bg-gray-100">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <h3 class="text-3xl font-bold text-center mb-12 text-primary">⭐ Menu Spesial: Sempol & Siomay Tikungan ⭐</h3>
-            <div class="flex flex-col md:flex-row justify-center gap-10">
+            <div class="flex flex-col lg:flex-row justify-center gap-8">
                 
                 <!-- Galeri Gambar Menu -->
-                <div class="menu-item-gallery w-full md:w-5/12">
-                    <div class="main-image bg-white rounded-xl p-3 shadow-lg mb-4">
-                        <img id="main-product-img" src="https://placehold.co/500x350/dc3545/ffffff?text=SEMPOL+AYAM" alt="Gambar Utama Sempol Ayam" class="w-full h-auto rounded-lg object-cover transition duration-300">
+                <div class="menu-item-gallery w-full lg:w-5/12">
+                    <div class="main-image bg-white rounded-xl p-2 shadow-lg mb-4 overflow-hidden">
+                        <img id="main-product-img" src="https://placehold.co/600x400/dc3545/ffffff?text=SEMPOL+AYAM+JUMBO" alt="Gambar Utama Sempol Ayam" class="w-full h-64 md:h-80 object-cover rounded-lg transition duration-300 transform hover:scale-105 cursor-pointer">
                     </div>
-                    <div class="thumbnail-images flex justify-center gap-3">
-                        <img src="https://placehold.co/100x70/dc3545/ffffff?text=Sempol" alt="Thumbnail Sempol" 
-                             class="w-24 h-16 object-cover rounded-md cursor-pointer border-2 border-transparent hover:border-blue-500 transition duration-200"
-                             onclick="changeMainImage('https://placehold.co/500x350/dc3545/ffffff?text=SEMPOL+AYAM')">
-                        <img src="https://placehold.co/100x70/28a745/ffffff?text=Siomay" alt="Thumbnail Siomay" 
-                             class="w-24 h-16 object-cover rounded-md cursor-pointer border-2 border-transparent hover:border-blue-500 transition duration-200"
-                             onclick="changeMainImage('https://placehold.co/500x350/28a745/ffffff?text=SIOMAY+KOMPLIT')">
-                        <img src="https://placehold.co/100x70/17a2b8/ffffff?text=Es+Kelapa" alt="Thumbnail Es Kelapa" 
-                             class="w-24 h-16 object-cover rounded-md cursor-pointer border-2 border-transparent hover:border-blue-500 transition duration-200"
-                             onclick="changeMainImage('https://placehold.co/500x350/17a2b8/ffffff?text=ES+KELAPA+MUDA')">
-                        <img src="https://placehold.co/100x70/ff8c00/ffffff?text=Risol" alt="Thumbnail Risol" 
-                             class="w-24 h-16 object-cover rounded-md cursor-pointer border-2 border-transparent hover:border-blue-500 transition duration-200"
-                             onclick="changeMainImage('https://placehold.co/500x350/ff8c00/ffffff?text=RISOL+PEDAS')">
+                    <div class="thumbnail-images grid grid-cols-4 gap-2">
+                        <img src="https://placehold.co/150x100/dc3545/ffffff?text=Sempol" alt="Thumbnail Sempol" 
+                             class="w-full h-20 object-cover rounded-lg cursor-pointer border-2 border-transparent hover:border-blue-500 transition duration-200 opacity-80 hover:opacity-100"
+                             onclick="changeMainImage('https://placehold.co/600x400/dc3545/ffffff?text=SEMPOL+AYAM+JUMBO')">
+                        <img src="https://placehold.co/150x100/28a745/ffffff?text=Siomay" alt="Thumbnail Siomay" 
+                             class="w-full h-20 object-cover rounded-lg cursor-pointer border-2 border-transparent hover:border-blue-500 transition duration-200 opacity-80 hover:opacity-100"
+                             onclick="changeMainImage('https://placehold.co/600x400/28a745/ffffff?text=SIOMAY+KOMPLIT')">
+                        <img src="https://placehold.co/150x100/17a2b8/ffffff?text=Es+Kelapa" alt="Thumbnail Es Kelapa" 
+                             class="w-full h-20 object-cover rounded-lg cursor-pointer border-2 border-transparent hover:border-blue-500 transition duration-200 opacity-80 hover:opacity-100"
+                             onclick="changeMainImage('https://placehold.co/600x400/17a2b8/ffffff?text=ES+KELAPA+MUDA')">
+                        <img src="https://placehold.co/150x100/ff8c00/ffffff?text=Risol" alt="Thumbnail Risol" 
+                             class="w-full h-20 object-cover rounded-lg cursor-pointer border-2 border-transparent hover:border-blue-500 transition duration-200 opacity-80 hover:opacity-100"
+                             onclick="changeMainImage('https://placehold.co/600x400/ff8c00/ffffff?text=RISOL+PEDAS')">
                     </div>
                 </div>
 
                 <!-- Daftar Menu & Harga -->
-                <div class="menu-list w-full md:w-5/12 bg-white rounded-xl p-6 shadow-lg text-left">
-                    <h4 class="text-2xl font-semibold mb-4 border-b pb-2 text-red-600">Daftar Harga Populer</h4>
-                    <ul class="space-y-3">
-                        <li class="flex justify-between items-center text-lg">
-                            <div><i class="fas fa-drumstick-bite text-green-500 w-6"></i> Sempol Ayam Original</div>
-                            <span class="font-bold text-gray-800">Rp 1.000/tusuk</span>
+                <div class="menu-list w-full lg:w-5/12 bg-white rounded-xl p-6 shadow-lg text-left h-fit sticky top-24">
+                    <h4 class="text-2xl font-semibold mb-6 border-b-2 border-red-100 pb-2 text-red-600">Daftar Harga Populer</h4>
+                    <ul class="space-y-4">
+                        <li class="flex justify-between items-center text-lg hover:bg-gray-50 p-2 rounded transition">
+                            <div class="flex items-center"><i class="fas fa-drumstick-bite text-red-500 w-8 text-center mr-2"></i> Sempol Ayam Original</div>
+                            <span class="font-bold text-gray-800 bg-gray-100 px-3 py-1 rounded-full text-sm">Rp 1.000/tsk</span>
                         </li>
-                        <li class="flex justify-between items-center text-lg border-t pt-3">
-                            <div><i class="fas fa-fish text-green-500 w-6"></i> Siomay Komplit + Bumbu Kacang</div>
-                            <span class="font-bold text-gray-800">Rp 15.000</span>
+                        <li class="flex justify-between items-center text-lg hover:bg-gray-50 p-2 rounded transition">
+                            <div class="flex items-center"><i class="fas fa-fish text-blue-500 w-8 text-center mr-2"></i> Siomay Komplit</div>
+                            <span class="font-bold text-gray-800 bg-gray-100 px-3 py-1 rounded-full text-sm">Rp 15.000</span>
                         </li>
-                        <li class="flex justify-between items-center text-lg border-t pt-3">
-                            <div><i class="fas fa-cocktail text-green-500 w-6"></i> Es Kelapa Muda Gula Merah</div>
-                            <span class="font-bold text-gray-800">Rp 10.000</span>
+                        <li class="flex justify-between items-center text-lg hover:bg-gray-50 p-2 rounded transition">
+                            <div class="flex items-center"><i class="fas fa-cocktail text-green-500 w-8 text-center mr-2"></i> Es Kelapa Gula Merah</div>
+                            <span class="font-bold text-gray-800 bg-gray-100 px-3 py-1 rounded-full text-sm">Rp 10.000</span>
                         </li>
-                        <li class="flex justify-between items-center text-lg border-t pt-3">
-                            <div><i class="fas fa-bowl-rice text-green-500 w-6"></i> Risol Pedas Keju Lumer</div>
-                            <span class="font-bold text-gray-800">Rp 5.000/pcs</span>
+                        <li class="flex justify-between items-center text-lg hover:bg-gray-50 p-2 rounded transition">
+                            <div class="flex items-center"><i class="fas fa-fire text-orange-500 w-8 text-center mr-2"></i> Risol Pedas Keju</div>
+                            <span class="font-bold text-gray-800 bg-gray-100 px-3 py-1 rounded-full text-sm">Rp 5.000/pcs</span>
                         </li>
                     </ul>
-                    <div class="promo-note bg-yellow-100 text-yellow-800 p-4 mt-6 border-l-4 border-yellow-500 rounded-md">
-                        <p class="font-medium"><i class="fas fa-tag mr-2"></i> **Promo Mahasiswa:** Diskon 10% untuk pembelian 10 tusuk sempol! Tunjukkan NIM Anda.</p>
+                    <div class="promo-note bg-yellow-50 text-yellow-800 p-4 mt-8 border-l-4 border-yellow-400 rounded-r-md">
+                        <p class="font-medium text-sm flex items-start">
+                            <i class="fas fa-tag mr-3 mt-1 text-yellow-600"></i> 
+                            <span><strong>Promo Mahasiswa:</strong> Diskon 10% untuk pembelian 10 tusuk sempol! Jangan lupa tunjukkan Kartu Mahasiswa (NIM) Anda.</span>
+                        </p>
                     </div>
                 </div>
             </div>
@@ -225,10 +252,11 @@
     <section id="lokasi" class="py-16 bg-white">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <h3 class="text-3xl font-bold text-center mb-12 text-primary">📍 Lokasi dan Jam Operasional 🕰️</h3>
-            <div class="flex flex-col md:flex-row justify-between gap-10">
+            <div class="flex flex-col lg:flex-row justify-between gap-10">
                 
                 <!-- Peta Lokasi -->
-                <div class="map-placeholder w-full md:w-1/2 rounded-xl overflow-hidden shadow-lg">
+                <div class="map-placeholder w-full lg:w-1/2 rounded-xl overflow-hidden shadow-lg border border-gray-200">
+                    <!-- Menggunakan Universitas Pamulang sebagai lokasi default -->
                     <iframe 
                         src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3965.6599298246223!2d106.74548607508362!3d-6.305140893688649!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2e69f06126620f4b%3A0x8e8a60427352358c!2sUniversitas%20Pamulang!5e0!3m2!1sen!2sid!4v1701388800000!5m2!1sen!2sid" 
                         width="100%" height="400" style="border:0;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" aria-label="Lokasi Kantin di sekitar Universitas Pamulang">
@@ -236,19 +264,19 @@
                 </div>
                 
                 <!-- Jam Operasional & Status -->
-                <div class="hours-info w-full md:w-1/2 p-6 rounded-xl shadow-lg bg-gray-50 text-left">
-                    <h4 class="text-2xl font-semibold mb-4 text-cyan-600 border-b pb-2">Jadwal Buka Kantin</h4>
-                    <ul class="space-y-2 text-lg text-gray-700">
-                        <li><i class="fas fa-calendar-day text-gray-400 w-6"></i> Senin - Jumat: <span class="font-semibold">08.00 - 20.00 WIB</span></li>
-                        <li><i class="fas fa-calendar-day text-gray-400 w-6"></i> Sabtu: <span class="font-semibold">08.00 - 15.00 WIB</span></li>
-                        <li><i class="fas fa-calendar-day text-gray-400 w-6"></i> Minggu: <span class="font-semibold text-red-500">Tutup</span></li>
+                <div class="hours-info w-full lg:w-1/2 p-8 rounded-xl shadow-lg bg-gray-50 text-left border border-gray-100">
+                    <h4 class="text-2xl font-bold mb-6 text-cyan-700 border-b pb-2">Jadwal Buka Kantin</h4>
+                    <ul class="space-y-4 text-lg text-gray-700">
+                        <li class="flex items-center"><i class="fas fa-calendar-check text-green-500 w-8"></i> Senin - Jumat: <span class="font-bold ml-auto">08.00 - 20.00 WIB</span></li>
+                        <li class="flex items-center"><i class="fas fa-calendar-day text-yellow-500 w-8"></i> Sabtu: <span class="font-bold ml-auto">08.00 - 15.00 WIB</span></li>
+                        <li class="flex items-center"><i class="fas fa-calendar-xmark text-red-500 w-8"></i> Minggu: <span class="font-bold ml-auto text-red-500">Tutup</span></li>
                     </ul>
 
-                    <div class="status-indicator mt-6 pt-4 border-t border-gray-200">
-                        <div class="flex items-center text-2xl font-bold">
-                            Status Saat Ini: 
-                            <span id="open-status" class="ml-3 text-gray-500 flex items-center">
-                                <i class="fas fa-circle animate-pulse mr-2"></i> Memeriksa...
+                    <div class="status-indicator mt-8 pt-6 border-t border-gray-200 bg-white p-4 rounded-lg shadow-sm">
+                        <div class="flex flex-col sm:flex-row sm:items-center justify-between text-xl font-bold">
+                            <span class="text-gray-700">Status Saat Ini:</span>
+                            <span id="open-status" class="mt-2 sm:mt-0 flex items-center bg-gray-100 px-4 py-2 rounded-full text-base">
+                                <i class="fas fa-circle animate-pulse mr-2 text-gray-400"></i> Memeriksa...
                             </span> 
                         </div>
                     </div>
@@ -260,17 +288,67 @@
     <!-- Footer & Kontak -->
     <footer id="kontak" class="bg-gray-800 text-white py-8">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row justify-between items-center text-center md:text-left">
-            <p class="mb-4 md:mb-0 text-sm">© 2025 Kantin UNPAM. Dikelola oleh Mahasiswa untuk Mahasiswa.</p>
-            <div class="social-links space-x-5 text-2xl">
-                <a href="#" class="hover:text-yellow-400 transition duration-300" aria-label="Instagram Kantin"><i class="fab fa-instagram"></i></a>
-                <a href="#" class="hover:text-yellow-400 transition duration-300" aria-label="Whatsapp Kantin"><i class="fab fa-whatsapp"></i></a>
-                <a href="#" class="hover:text-yellow-400 transition duration-300" aria-label="Twitter Kantin"><i class="fab fa-twitter"></i></a>
+            <div class="mb-4 md:mb-0">
+                <h5 class="text-lg font-bold">Kantin UNPAM</h5>
+                <p class="text-sm text-gray-400">© 2025 Dikelola oleh Mahasiswa untuk Mahasiswa.</p>
+            </div>
+            <div class="social-links space-x-6 text-2xl">
+                <a href="#" class="text-gray-400 hover:text-pink-500 transition duration-300" aria-label="Instagram Kantin"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="text-gray-400 hover:text-green-500 transition duration-300" aria-label="Whatsapp Kantin"><i class="fab fa-whatsapp"></i></a>
+                <a href="#" class="text-gray-400 hover:text-blue-400 transition duration-300" aria-label="Twitter Kantin"><i class="fab fa-twitter"></i></a>
             </div>
         </div>
     </footer>
 
     <!-- Bagian JavaScript -->
     <script>
+        // --- FITUR BARU: Script Jam & Tanggal Real-time ---
+        function updateLiveTime() {
+            const dateElement = document.getElementById('live-date');
+            const clockElement = document.getElementById('live-clock');
+            const greetingElement = document.getElementById('live-greeting');
+            
+            const now = new Date();
+            
+            // Array Hari & Bulan Indonesia
+            const days = ['Minggu', 'Senin', 'Selasa', 'Rabu', 'Kamis', 'Jumat', 'Sabtu'];
+            const months = ['Januari', 'Februari', 'Maret', 'April', 'Mei', 'Juni', 'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'];
+            
+            // Format Tanggal
+            const dayName = days[now.getDay()];
+            const dayNum = now.getDate();
+            const monthName = months[now.getMonth()];
+            const year = now.getFullYear();
+            
+            dateElement.innerHTML = `<i class="far fa-calendar-alt mr-2 text-yellow-400"></i> ${dayName}, ${dayNum} ${monthName} ${year}`;
+            
+            // Format Jam
+            let h = now.getHours();
+            let m = now.getMinutes();
+            let s = now.getSeconds();
+            
+            // Logika Sapaan
+            let greeting = '';
+            if (h >= 4 && h < 11) greeting = 'Selamat Pagi, Semangat Kuliah!';
+            else if (h >= 11 && h < 15) greeting = 'Selamat Siang, Waktunya Makan!';
+            else if (h >= 15 && h < 18) greeting = 'Selamat Sore, Santai Sejenak!';
+            else greeting = 'Selamat Malam, Selamat Istirahat!';
+            
+            greetingElement.innerText = greeting;
+            
+            // Tambahkan nol di depan angka satuan
+            h = h < 10 ? '0' + h : h;
+            m = m < 10 ? '0' + m : m;
+            s = s < 10 ? '0' + s : s;
+            
+            clockElement.innerHTML = `<i class="far fa-clock mr-2"></i> ${h}:${m}:${s} WIB`;
+        }
+
+        // Jalankan setiap 1 detik
+        setInterval(updateLiveTime, 1000);
+        updateLiveTime(); // Jalankan langsung saat load
+        // --- Akhir Script Fitur Baru ---
+
         // Fungsi untuk mengganti gambar produk utama pada detail menu (Galeri)
         function changeMainImage(imageURL) {
             const mainImg = document.getElementById('main-product-img');
@@ -306,11 +384,11 @@
             // Hari Minggu (day 0) selalu tutup
 
             if (isOpen) {
-                statusElement.innerHTML = '<i class="fas fa-circle mr-2 text-green-500"></i> Buka Sekarang!';
-                statusElement.className = "ml-3 text-green-600 flex items-center font-extrabold";
+                statusElement.innerHTML = '<i class="fas fa-circle mr-2 text-green-500 text-xs"></i> <span class="text-green-600">Buka Sekarang!</span>';
+                statusElement.className = "mt-2 sm:mt-0 flex items-center bg-green-50 px-4 py-2 rounded-full border border-green-200 shadow-sm";
             } else {
-                statusElement.innerHTML = '<i class="fas fa-circle mr-2 text-red-500"></i> Tutup';
-                statusElement.className = "ml-3 text-red-600 flex items-center font-extrabold";
+                statusElement.innerHTML = '<i class="fas fa-circle mr-2 text-red-500 text-xs"></i> <span class="text-red-600">Tutup</span>';
+                statusElement.className = "mt-2 sm:mt-0 flex items-center bg-red-50 px-4 py-2 rounded-full border border-red-200 shadow-sm";
             }
         }
 
@@ -318,4 +396,4 @@
         document.addEventListener('DOMContentLoaded', checkKantinStatus);
     </script>
 </body>
-</html>
+    </html>
